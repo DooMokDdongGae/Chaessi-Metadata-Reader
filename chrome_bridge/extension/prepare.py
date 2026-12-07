@@ -8,7 +8,7 @@ import tempfile
 DIRECTORY = Path(__file__).resolve().parent
 SOURCE = DIRECTORY.parents[1] / "bundle" / "collect.js"
 OUTPUT = DIRECTORY / "collector.js"
-EXPECTED = "88bc2c15453ce8fd78ec57faf2f6f5ba3a5a7e78696924c953a8f590112a2060"
+EXPECTED = "8725d8d4bd3c1600ea42fa9fe1ce29881d08707a841d713b119967f848212251"
 
 
 def build():

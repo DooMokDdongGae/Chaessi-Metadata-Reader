@@ -214,7 +214,7 @@ async function collectReadableBundle(options = {}) {
   checkDetail();
   // A future handler could defer its first clipboard call until after click()
   // returns. Only the reviewed synchronous public builds are safe to invoke.
-  const supportedBuild = ["260915h", "261121b"].some(version => document.querySelector(
+  const supportedBuild = ["260915h", "261121b", "261201a"].find(version => document.querySelector(
     `script[src="/app.js?v=${version}"],script[src="https://aitag.win/app.js?v=${version}"]`));
   if (!supportedBuild) {
     throw fail("site_version", "현재 aitag.win의 공식 복사 기능 버전을 지원하지 않습니다. 리더와 Chrome 확장의 업데이트를 확인하세요.");
@@ -225,11 +225,46 @@ async function collectReadableBundle(options = {}) {
   if (options.expectedCount !== undefined && options.expectedCount !== nodes.length) {
     throw fail("changed", "화면에 표시된 이미지 수가 바뀌었습니다.");
   }
+  // Reviewed 261201a exposes a public global view selector. In its JSON or NAI
+  // instruction view the per-card readable toggle is deliberately hidden.
+  // Use only those visible official tabs, and restore the user's prior view.
+  // Never read/write site storage or the page's private metadata objects.
+  let globalView = null;
+  function selectReadableView() {
+    if (supportedBuild !== "261201a") return;
+    const toolbar = document.getElementById("aiModeToggle");
+    if (!toolbar || !displayed(toolbar)) return;
+    const mode = toolbar.getAttribute("data-mode");
+    if (mode === "readable") return;
+    if (!["json", "instruction"].includes(mode)) throw fail("layout", "공식 보기 선택을 확인할 수 없습니다.");
+    const find = value => toolbar.querySelectorAll(`button.ai-mode-tab[data-value="${value}"]`);
+    const originals = find(mode), readable = find("readable");
+    if (originals.length !== 1 || readable.length !== 1 || originals[0].getAttribute("aria-selected") !== "true" ||
+        !showButton(readable[0])) throw fail("layout", "공식 읽기 쉬운 보기로 전환할 수 없습니다.");
+    globalView = {toolbar, mode, original: originals[0]};
+    readable[0].click();
+    checkDetail();
+    if (toolbar !== document.getElementById("aiModeToggle") || toolbar.getAttribute("data-mode") !== "readable")
+      throw fail("changed", "공식 보기 선택이 바뀌었습니다.");
+  }
+  function restoreGlobalView() {
+    if (!globalView) return;
+    checkDetail();
+    const {toolbar, mode, original} = globalView;
+    if (toolbar !== document.getElementById("aiModeToggle")) throw fail("changed", "공식 보기 선택이 바뀌었습니다.");
+    if (toolbar.getAttribute("data-mode") === mode) return;
+    if (toolbar.getAttribute("data-mode") !== "readable" || !showButton(original))
+      throw fail("view_restore", "공식 보기 선택을 복원하지 못했습니다.");
+    original.click();
+    if (toolbar.getAttribute("data-mode") !== mode || original.getAttribute("aria-selected") !== "true")
+      throw fail("view_restore", "공식 보기 선택을 복원하지 못했습니다.");
+  }
   // Keep card identities, including duplicate prompts, independent of changing
   // button captions such as 'Copied'. Never locate the nth matching caption.
   const cards = [];
   let bytes = 0;
   try {
+    selectReadableView();
     for (const [index, card] of nodes.entries()) {
       checkDetail();
       if (!card.isConnected || card.parentElement !== grid) throw fail("changed", "이미지 카드가 바뀌었습니다.");
@@ -249,7 +284,8 @@ async function collectReadableBundle(options = {}) {
       throw fail("changed", "이미지 순서가 바뀌었습니다. 다시 실행하세요.");
     }
   } finally {
-    window.scrollTo({ left: originScroll[0], top: originScroll[1], behavior: "instant" });
+    try { restoreGlobalView(); }
+    finally { window.scrollTo({ left: originScroll[0], top: originScroll[1], behavior: "instant" }); }
   }
   const bundle = { format: "chaessi.readable-bundle", version: 1, count: cards.length, cards };
   const serialized = JSON.stringify(bundle);

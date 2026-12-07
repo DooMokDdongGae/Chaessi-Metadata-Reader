@@ -85,7 +85,7 @@ test("readiness stays in the isolated world, waits for stable count, then pins t
   assert(calls.slice(0, -1).every(c => c.world === "ISOLATED" && c.target.frameIds[0] === 0));
 });
 
-test("the isolated page probe accepts the two reviewed scripts and rejects other sources before MAIN", async () => {
+test("the isolated page probe accepts all reviewed scripts and rejects other sources before MAIN", async () => {
   const visible = {closest: () => null, getClientRects: () => [{}]};
   const pane = {...visible, querySelector: css => css === ".ai-meta-readable" ? {} : null};
   const card = {querySelector: css => css === ":scope > .json-box > .ai-metadata-view" ? pane : null};
@@ -96,6 +96,7 @@ test("the isolated page probe accepts the two reviewed scripts and rejects other
   const cases = [
     ["/app.js?v=260915h", true], ["https://aitag.win/app.js?v=260915h", true],
     ["/app.js?v=261121b", true], ["https://aitag.win/app.js?v=261121b", true],
+    ["/app.js?v=261201a", true], ["https://aitag.win/app.js?v=261201a", true],
     [null, false], ["/app.js", false], ["/app.js?v=unreviewed", false],
     ["/app.js?v=261121b.extra", false], ["/app.js?v=260915h&extra=1", false],
     ["https://aitag.win.example/app.js?v=261121b", false],

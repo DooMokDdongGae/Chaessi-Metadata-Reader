@@ -71,7 +71,7 @@ function probeWorkPage(expectedUrl) {
   const cards = grid.querySelectorAll(":scope > .img-card");
   if (cards.length > 1000) return { state: "limit" };
   if (!cards.length) return { state: "loading" };
-  const supportedBuild = ["260915h", "261121b"].some(version => document.querySelector(
+  const supportedBuild = ["260915h", "261121b", "261201a"].some(version => document.querySelector(
     `script[src="/app.js?v=${version}"],script[src="https://aitag.win/app.js?v=${version}"]`));
   if (!supportedBuild) return { state: "site_version" };
   const pending = [...cards].some(card => {

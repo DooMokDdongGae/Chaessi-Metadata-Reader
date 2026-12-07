@@ -11,9 +11,24 @@ function dom(parent = null) {
   };
 }
 
-function site(rows, scriptSrc = "/app.js?v=260915h") {
+function site(rows, scriptSrc = "/app.js?v=260915h", globalMode = null) {
   const detail = dom(), grid = dom(detail);
   const state = { writes: 0, reads: 0, hit: null, modals: [], clicks: [], scrolls: 0, toggles: [] };
+  state.globalMode = globalMode;
+  state.globalClicks = [];
+  const modeSetters = [];
+  const toolbar = globalMode === null ? null : dom();
+  if (toolbar) {
+    toolbar.getAttribute = key => key === "data-mode" ? state.globalMode : null;
+    const tabs = ["readable", "json", "instruction"].map(value => {
+      const tab = dom(toolbar);
+      tab.getAttribute = key => key === "aria-selected" ? String(state.globalMode === value) : null;
+      tab.scrollIntoView = () => { state.hit = tab; };
+      tab.click = () => { state.globalMode = value; state.globalClicks.push(value); modeSetters.forEach(set => set(value)); };
+      return {value, tab};
+    });
+    toolbar.querySelectorAll = selector => tabs.filter(row => selector === `button.ai-mode-tab[data-value="${row.value}"]`).map(row => row.tab);
+  }
   const hostClipboard = {
     writeText() { ++state.writes; throw Error("OS clipboard write"); },
     readText() { ++state.reads; throw Error("OS clipboard read"); }
@@ -24,7 +39,8 @@ function site(rows, scriptSrc = "/app.js?v=260915h") {
   const cards = rows.map((row, index) => {
     const card = dom(grid), box = dom(card), button = dom(box), view = dom(box);
     card.box = box;
-    let mode = row.rawMode ? "json" : "readable";
+    let mode = globalMode || (row.rawMode ? "json" : "readable");
+    modeSetters.push(value => { mode = value; });
     const toggle = dom(box);
     toggle.getAttribute = key => key === "aria-pressed" ? String(mode === "json") : null;
     toggle.scrollIntoView = () => { state.hit = toggle; };
@@ -64,7 +80,7 @@ function site(rows, scriptSrc = "/app.js?v=260915h") {
   });
   grid.querySelectorAll = () => cards;
   const document = {
-    getElementById: id => id === "detailView" ? detail : grid,
+    getElementById: id => ({detailView: detail, detailImages: grid, aiModeToggle: toolbar})[id] || null,
     querySelector(selector) {
       const sources = selector.split(",").map(clause => {
         const attr = /^script\[src="([^"]+)"\]$/.exec(clause.trim());
@@ -113,11 +129,11 @@ test("empty structured value and absence are distinct", async () => {
   assert.equal(cards[1].structure, "single");
 });
 
-test("both official builds copy the exact text and fields with either script URL spelling", async () => {
+test("all reviewed official builds copy the exact text and fields with either script URL spelling", async () => {
   const text = "Format: nai\n\nPrompt:\n  vellum:1.3\r\n  cloud  \n\nNegative prompt:\nrain" +
     "\n\nCharacter prompts:\nCharacter 1: paper | Character negative: ink";
   const row = {text, base: true, negative: true, slots: [{positive: true, negative: true}]};
-  for (const build of ["260915h", "261121b"]) {
+  for (const build of ["260915h", "261121b", "261201a"]) {
     for (const origin of ["", "https://aitag.win"]) {
       const scriptSrc = origin + "/app.js?v=" + build;
       const f = site([row], scriptSrc);
@@ -142,6 +158,39 @@ test("an unsupported script stops before a view toggle, official copy, or clipbo
     assert.deepEqual(f.state.clicks, []);
     assert.equal(f.state.reads + f.state.writes, 0);
     assert.equal(Object.hasOwn(f.clipboard, "writeText"), false);
+  }
+});
+
+test("reviewed global JSON/instruction views use official tabs and restore the original view", async () => {
+  for (const mode of ["json", "instruction"]) {
+    const f = site([{text:"Format: nai\n\nPrompt:\nsynthetic",base:true}], "/app.js?v=261201a", mode);
+    const result = await f.collect({expectedCount:1});
+    assert.equal(result.cards[0].base, "synthetic");
+    assert.deepEqual(f.state.globalClicks, ["readable", mode]);
+    assert.equal(f.state.globalMode, mode);
+    assert.equal(f.state.reads + f.state.writes, 0);
+    assert.equal(Object.hasOwn(f.clipboard, "writeText"), false);
+  }
+});
+
+test("global view is restored when a card cannot safely copy; unknown builds never switch views", async () => {
+  const f = site([{text:"synthetic",covered:true}], "/app.js?v=261201a", "instruction");
+  assert.equal((await f.collect()).cards[0].status, "failed");
+  assert.equal(f.state.globalMode, "instruction");
+  assert.deepEqual(f.state.globalClicks, ["readable", "instruction"]);
+  const unknown = site([{text:"synthetic"}], "/app.js?v=unreviewed", "json");
+  await assert.rejects(unknown.collect(), e => e.code === "site_version");
+  assert.deepEqual(unknown.state.globalClicks, []);
+  assert.equal(unknown.state.globalMode, "json");
+});
+
+test("legacy reviewed builds keep their existing per-card path without global tab actions", async () => {
+  for (const build of ["260915h", "261121b"]) {
+    const f = site([{text:"Format: nai\n\nPrompt:\nsynthetic",base:true,rawMode:true}], "/app.js?v="+build, "json");
+    const result = await f.collect();
+    assert.equal(result.cards[0].base, "synthetic");
+    assert.deepEqual(f.state.globalClicks, []);
+    assert.deepEqual(f.state.toggles, [[0,"readable"],[0,"json"]]);
   }
 });
 
