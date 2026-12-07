@@ -1,2 +1,2 @@
-04a5a6955312612c8625d27a9ac6e1c57188f3744e7bb6c67d64c5d4507809a1  Chaessi-Metadata-Reader-Setup-x64.exe
-d20da087dcb5d7d25676dfc6f21697c4b49c359dba560665fbcb0573f6e1e7d4  Chaessi-Metadata-Reader-Chrome-Extension.zip
+d885d907d6f51db3f882248a490c1ddcff195cdd3e95265890235d123f031c07  Chaessi-Metadata-Reader-Setup-x64.exe
+ea56c467641ba7174e43a6dec1d2b4122014bd33707e19ac9ef5fd02bfbf06af  Chaessi-Metadata-Reader-Chrome-Extension.zip
