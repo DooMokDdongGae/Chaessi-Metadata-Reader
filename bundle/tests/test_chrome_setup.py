@@ -43,7 +43,7 @@ class SetupTests(unittest.TestCase):
                 self.ui.set(code)
                 self.assertEqual(setup.window.title(), self.ui.t("setup.title"))
                 self.assertEqual(setup.copy.cget("text"), self.ui.t("setup.copy"))
-                self.assertIn("0.3.1", setup.steps.get("1.0", "end"))
+                self.assertIn("0.3.2", setup.steps.get("1.0", "end"))
             clipboard.assert_not_called()
             setup.copy.invoke()
             clipboard.assert_called_once_with(setup.window.winfo_id(), "synthetic", private=True)

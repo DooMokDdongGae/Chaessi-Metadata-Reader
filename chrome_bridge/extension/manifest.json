@@ -3,7 +3,7 @@
   "minimum_chrome_version": "120",
   "name": "채씨 메타데이터 리더 연결",
   "description": "로컬 리더의 요청으로 aitag.win 작품 또는 열린 NovelAI Inspect 탭의 메타데이터를 읽습니다.",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "permissions": ["storage", "scripting", "alarms"],
   "host_permissions": ["https://aitag.win/*", "http://127.0.0.1/*"],
   "optional_host_permissions": ["https://novelai.net/*"],

@@ -54,6 +54,19 @@ class CatalogueTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "cannot remove"):
                 make(payload(), *range(6))
 
+    def test_v111_preferred_preserving_all_six_prior_baselines(self):
+        make = DELTA["catalogue"]
+        def approved(path, identity):
+            return {"id": identity[0], "sequence": identity[1], "payload": payload()}
+        with patch.dict(make.__globals__, read_approved=approved):
+            previous = make(payload(True), *range(6))
+            current = make(payload(True), *range(7))
+        self.assertEqual(len(current["known"]), 7)
+        self.assertEqual(current["known"][0]["id"], DELTA["V111_BASELINE"][0])
+        self.assertEqual(current["known"][1:], previous["known"])
+        self.assertGreater(current["target"]["sequence"], current["known"][0]["sequence"])
+        self.assertIsNone(current["patch_baseline_id"])
+
     def test_unsafe_payload_names_are_rejected(self):
         for name in ("../escape", "docs/NUL.txt", "docs/trailing ", "docs/colon:name", "docs/CON .txt"):
             with self.subTest(name=name), self.assertRaises(ValueError):

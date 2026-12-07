@@ -1,14 +1,18 @@
-# 채씨 메타데이터 리더 1.1.1
+# 채씨 메타데이터 리더 1.1.2
 
-Windows x64 · 빌드 `reader-20261128-01-public` · 순번 `2026112801`
+Windows x64 · 빌드 `reader-20261208-01-public` · 순번 `2026120801`
 
-[최신 안정판](https://github.com/DooMokDdongGae/Chaessi-Metadata-Reader/releases/tag/v1.1.1)
+[최신 안정판](https://github.com/DooMokDdongGae/Chaessi-Metadata-Reader/releases/tag/v1.1.2)
 
-새 설치와 지원되는 공식 구판 업데이트에 같은 **Chaessi-Metadata-Reader-Setup-x64.exe**를 사용합니다. 새 설치의 기본 위치는 `%LOCALAPPDATA%\Programs\ChaessiMetadataReader`이며 안전한 로컬 폴더를 선택할 수 있습니다. 공백·한글 경로를 지원하며, 업데이트는 검증된 기존 설치 위치를 유지합니다. 기존 Chrome 확장 **0.3.1**은 변경하지 않았습니다.
+새 설치와 지원되는 공식 구판 업데이트에 같은 **Chaessi-Metadata-Reader-Setup-x64.exe**를 사용합니다. 새 설치의 기본 위치는 `%LOCALAPPDATA%\Programs\ChaessiMetadataReader`이며 안전한 로컬 폴더를 선택할 수 있습니다. 공백·한글 경로를 지원하며, 업데이트는 검증된 기존 설치 위치를 유지합니다. aitag.win 호환 수정을 사용하려면 Chrome 확장 **0.3.2**도 업데이트하세요.
 
 [English](README.en.md) · [日本語](README.ja.md) · [릴리스 노트](RELEASE-NOTES.ko.md)
 
 NovelAI Inspect에서 이미지의 프롬프트를 가져와 편집하고, 원하는 문구를 CHAESSI PRESET의 베이스·캐릭터 칸에 보내는 Windows 프로그램입니다. NovelAI와 독립적으로 개발했습니다.
+
+## 1.1.2의 aitag.win 호환 수정
+
+Chrome 확장 0.3.2는 검토한 공식 복사 버전 `261201a`를 지원합니다. 이 버전의 상단 보기가 Raw JSON 또는 NAI Instruction이면 가져오는 동안 공식 readable 보기로 전환하고 작업 종료 시 원래 보기를 복원합니다. 검토하지 않은 사이트 버전, 접근 확인 및 클립보드 보호는 그대로 적용됩니다. 게시물 다섯 건의 기본 보기 21장과 JSON/Instruction 보기 복원·Reader 파싱을 확인했습니다. 기존 사용자 Chrome의 확장 업데이트·ID·페어링 유지는 이번 사이트 검증만으로 확인된 것이 아닙니다.
 
 <a id="ai-setup"></a>
 
@@ -16,14 +20,14 @@ NovelAI Inspect에서 이미지의 프롬프트를 가져와 편집하고, 원�
 
 아래 지시문 전체를 사용하는 AI에 붙여넣으세요. AI가 PC를 조작할 수 있는지는 도구와 정책에 따라 다릅니다. 연결키는 이 지시문에 포함하지 마세요.
 
-    채씨 메타데이터 리더 1.1.1과 Chrome 확장 0.3.1을 내 Windows x64 PC에 설치하고 연결하도록 도와줘.
+    채씨 메타데이터 리더 1.1.2와 Chrome 확장 0.3.2를 내 Windows x64 PC에 설치하고 연결하도록 도와줘.
     먼저 네가 사용할 수 있는 PC·브라우저 도구를 확인해. 지원되는 단계만 직접 돕고, 조작할 수 없는 단계는 내가 누를 버튼을 하나씩 알려줘. 사용자 승인, UAC, 보안·권한 확인은 네 도구 정책에 따라 내가 직접 처리하게 해. 차단이나 조직 정책을 우회하지 마.
 
-    1. 아래 공식 1.1.1 릴리스에서 Chaessi-Metadata-Reader-Setup-x64.exe, 필요하면 Chaessi-Metadata-Reader-Chrome-Extension.zip, SHA256SUMS.txt를 받아 파일명과 SHA-256을 대조해. 페이지가 아직 없거나 파일·해시가 맞지 않으면 멈추고 알려줘.
-    https://github.com/DooMokDdongGae/Chaessi-Metadata-Reader/releases/tag/v1.1.1
+    1. 아래 공식 1.1.2 릴리스에서 Chaessi-Metadata-Reader-Setup-x64.exe, 필요하면 Chaessi-Metadata-Reader-Chrome-Extension.zip, SHA256SUMS.txt를 받아 파일명과 SHA-256을 대조해. 페이지가 아직 없거나 파일·해시가 맞지 않으면 멈추고 알려줘.
+    https://github.com/DooMokDdongGae/Chaessi-Metadata-Reader/releases/tag/v1.1.2
     같은 Setup이 새 설치와 지원되는 공식 구판 업데이트용이야. 새 설치는 %LOCALAPPDATA%\Programs\ChaessiMetadataReader를 기본으로 하며 안전한 로컬 폴더를 선택할 수 있어. 공백·한글과 다른 드라이브도 지원해. 업데이트에서는 검증된 기존 설치 위치를 유지하고 직접 파일을 옮기지 마. 리더를 정상 종료하고 안내를 읽어 설치해. 코드 서명이 없는 설치기이므로 해시가 다르거나 정책이 막으면 중단해. 기존 키·언어·프리셋 지정·Chrome 프로필과 사용자 자료를 보존해.
 
-    2. Chrome 확장 0.3.1이 이미 정상 연결돼 있으면 원래 폴더·프로필·페어링을 유지하고 재설치·재페어링·중복 설치하지 마. 처음 설치할 때만 ZIP을 계속 사용할 고정 폴더에 풀어. 내가 사용할 Chrome 프로필에서 chrome://extensions를 열고 개발자 모드 → 압축해제된 확장 프로그램을 로드 → manifest.json이 든 폴더를 내가 선택하도록 안내해. ‘채씨 메타데이터 리더 연결’ 0.3.1 카드가 하나인지 확인하고 폴더를 이후 이동·삭제하지 않게 알려줘.
+    2. 기존 0.3.1 사용자는 현재 Chrome에 로드된 확장 폴더를 먼저 백업해. 0.3.2 ZIP을 그 같은 폴더에 적용한 뒤 chrome://extensions에서 해당 확장의 새로고침을 눌러. 삭제·재설치·중복 로드는 하지 말고 기존 프로필과 페어링을 보존해. 처음 설치할 때만 ZIP을 계속 사용할 고정 폴더에 풀고 개발자 모드 → 압축해제된 확장 프로그램 로드에서 manifest.json이 든 폴더를 내가 선택하게 해. ‘채씨 메타데이터 리더 연결’ 0.3.2 카드가 하나인지와 Reader 연결 상태를 확인해. ID·페어링 유지가 모든 환경에서 검증됐다고 보장하지 말고, 연결키를 읽거나 채팅·로그·화면에 노출하지 마.
 
     3. 처음 연결할 때만 리더의 Chrome 연결 설정 → 연결키 복사를 안내해. 그 키는 내가 이 PC 확장 설정의 ‘리더의 연결 키’ 칸에만 붙여넣고 ‘최초 연결 저장’을 누를게. 키나 키 파일을 요청하지 말고 채팅·로그·스크린샷·외부 서비스로 보내지 마. ‘NovelAI Inspect 접근 허용’ 뒤 Chrome의 최초 권한 요청은 내가 확인하게 해. 리더의 Chrome 연결됨 표시를 확인하고 설정 탭을 닫은 뒤, 같은 Chrome 프로필과 리더를 다시 열어 재연결을 확인해. 기존 연결을 임의로 재설정하지 마.
 
@@ -35,10 +39,10 @@ NovelAI Inspect에서 이미지의 프롬프트를 가져와 편집하고, 원�
 
 Windows 10 또는 11 x64와 Chrome 120 이상을 준비하세요. 리더에는 Python과 Tk가 포함되어 있습니다. 별도 개발 도구를 설치할 필요가 없습니다.
 
-1. [공식 1.1.1 릴리스](https://github.com/DooMokDdongGae/Chaessi-Metadata-Reader/releases/tag/v1.1.1)에서 **Chaessi-Metadata-Reader-Setup-x64.exe**와 필요하면 **Chaessi-Metadata-Reader-Chrome-Extension.zip**을 받으세요. Windows PowerShell에서 `Get-FileHash -Algorithm SHA256 "파일 이름"`으로 각각 계산해 릴리스의 SHA-256과 대조할 수 있습니다.
+1. [공식 1.1.2 릴리스](https://github.com/DooMokDdongGae/Chaessi-Metadata-Reader/releases/tag/v1.1.2)에서 **Chaessi-Metadata-Reader-Setup-x64.exe**와 필요하면 **Chaessi-Metadata-Reader-Chrome-Extension.zip**을 받으세요. Windows PowerShell에서 `Get-FileHash -Algorithm SHA256 "파일 이름"`으로 각각 계산해 릴리스의 SHA-256과 대조할 수 있습니다.
 2. Reader가 열려 있으면 작업을 마치고 정상 종료하세요. 같은 **Setup**으로 새로 설치하거나 기존 공식판을 업데이트할 수 있습니다. 시작 메뉴에서 **Chaessi Metadata Reader**를 여세요. 신규 설치 시 바탕 화면 바로가기를 선택할 수 있습니다.
-3. 확장 0.3.1이 이미 연결돼 있으면 기존 확장을 그대로 쓰세요. 처음 설치할 때는 확장 ZIP을 계속 보관할 폴더에 압축을 푸세요. 사용할 Chrome 프로필에서 주소창에 `chrome://extensions`를 입력하고 **개발자 모드 → 압축해제된 확장 프로그램을 로드합니다**에서 **manifest.json이 들어 있는 폴더**를 선택하세요.
-4. 확장 카드에 **채씨 메타데이터 리더 연결**과 **0.3.1**이 표시되는지 확인하세요. Chrome은 이 폴더에서 확장을 읽으므로 설치한 위치에 그대로 두세요. [Chrome의 폴더 선택 안내](https://developer.chrome.com/docs/extensions/get-started/tutorial/hello-world#load-unpacked)
+3. 처음 설치할 때는 확장 ZIP을 계속 보관할 고정 폴더에 풉니다. 사용할 Chrome 프로필의 `chrome://extensions`에서 **개발자 모드 → 압축해제된 확장 프로그램을 로드합니다**를 선택하고 **manifest.json이 들어 있는 폴더**를 지정하세요. 기존 **0.3.1** 사용자는 현재 로드된 폴더를 백업하고 **같은 폴더**에 0.3.2 파일을 적용한 뒤 해당 확장의 **새로고침**을 누르세요. 삭제·재설치·중복 로드 없이 기존 프로필·설정을 보존하고 Reader의 연결 상태를 확인하세요. ID·페어링 유지를 모든 환경에서 보장하지 않습니다.
+4. 확장 카드에 **채씨 메타데이터 리더 연결**과 **0.3.2**가 표시되는지 확인하세요. Chrome은 이 폴더에서 확장을 읽으므로 설치한 위치에 그대로 두세요. [Chrome의 폴더 선택 안내](https://developer.chrome.com/docs/extensions/get-started/tutorial/hello-world#load-unpacked)
 
 ## 처음 한 번 연결하기
 
@@ -64,7 +68,7 @@ Windows 10 또는 11 x64와 Chrome 120 이상을 준비하세요. 리더에는 P
 - **설치 파일이 차단됨** — 이 설치 파일에는 코드 서명이 없어 Windows가 알 수 없는 게시자로 표시할 수 있습니다. 릴리스의 파일명과 SHA-256을 대조하고, 해시가 다르면 실행을 중단하세요. 조직 정책이 설치·Chrome 개발자 모드를 차단하면 관리자에게 확인하세요.
 - **연결 대기 중** — 같은 Chrome 프로필에서 확장이 켜졌는지, 리더가 한 개만 실행 중인지 확인하세요. 확장 설정의 키가 잘못됐다면 **연결 해제** 후 리더에서 다시 복사해 저장하세요. Inspect 권한과 열린 이미지도 확인하세요.
 - **프리셋 연결 실패** — 공식 Portable의 위치와 빌드를 확인하세요. 파일을 이동했다면 다시 선택하세요. 같은 경로의 정상 서명 업데이트는 재검증 후 다시 연결합니다. 같은 실행 파일로 프리셋을 다시 열면 리더가 연결을 다시 시도합니다. 목록에 다시 선택하라는 표시가 있는 행의 받을 칸을 확인하세요.
-- **업데이트·복구** — 리더를 정상 종료하고 이 1.1.1 Setup을 실행하세요. 승인된 공식 1.0.x 및 1.1.0의 정확한 전체 파일 기준을 검사하고 검증된 기존 C·D 또는 사용자 선택 위치를 유지합니다. 폴더 선택만으로 기존 설치를 승인하지 않으며, 변조·혼합·알 수 없는 빌드는 허용하지 않습니다. 중단된 작업은 같은 Setup을 다시 실행해 복구 안내를 따르세요. 충돌이 나면 기존 파일과 기록을 보존하세요. 예전 보호 없는 Setup을 나중에 실행하는 것까지 이 설치기가 막을 수는 없으므로 구 설치기로 덮어쓰지 마세요. 연결된 Chrome 확장 0.3.1과 설정은 유지하세요.
+- **업데이트·복구** — 리더를 정상 종료하고 이 1.1.2 Setup을 실행하세요. 승인된 공식 1.0.x·1.1.0·1.1.1의 정확한 전체 파일 기준을 검사하고 검증된 기존 C·D 또는 사용자 선택 위치를 유지합니다. 폴더 선택만으로 기존 설치를 승인하지 않으며, 변조·혼합·알 수 없는 빌드는 허용하지 않습니다. 중단된 작업은 같은 Setup을 다시 실행해 복구 안내를 따르세요. 충돌이 나면 기존 파일과 기록을 보존하세요. 예전 보호 없는 Setup을 나중에 실행하는 것까지 이 설치기가 막을 수는 없으므로 구 설치기로 덮어쓰지 마세요. 연결된 Chrome 확장 0.3.2와 설정은 유지하세요.
 - **이전 개발용 리더에서 옮기기** — 이전 리더를 닫으세요. 새 리더의 **Chrome 연결 설정 → 이전 리더 폴더 선택**에서 이전 리더가 들어 있는 폴더를 지정하면 기존 키를 가져올 수 있습니다. Chrome 프로필과 확장 폴더를 유지하면 기존 확장 ID와 권한도 유지됩니다. 이전 폴더를 안전하게 읽을 수 없으면 리더의 현재 연결키를 복사해 확장에 저장하세요. 현재 사용자용 복구 폴더의 접근이 거부되면 키는 그대로 유지되므로 해당 폴더의 권한을 확인한 뒤 다시 시도하세요.
 - **제거** — Windows 설정의 **앱 → 설치된 앱**에서 리더를 제거하세요. 확장은 `chrome://extensions`에서 따로 제거한 뒤 전용 압축 해제 폴더를 지울 수 있습니다. 리더를 제거해도 사용자 설정과 프리셋 자료는 보존됩니다.
 
@@ -103,7 +107,7 @@ Windows 10 또는 11 x64와 Chrome 120 이상을 준비하세요. 리더에는 P
 
 [1.0.0 빌드 2026112401](https://github.com/DooMokDdongGae/Chaessi-Metadata-Reader/releases/tag/v1.0.0%2B2026112401) · [1.0.0 기준판](https://github.com/DooMokDdongGae/Chaessi-Metadata-Reader/releases/tag/v1.0.0)
 
-업데이트 허용 기준은 전체 파일이 일치하는 `2026112205`, `2026112302`, `2026112401`, `2026112501`, 이전판 `2026112502`, `2026112601`입니다. 같은 버전 번호만으로 임의 설치본을 허용하지 않습니다.
+업데이트 허용 기준은 전체 파일이 일치하는 `2026112205`, `2026112302`, `2026112401`, `2026112501`, 이전판 `2026112502`, `2026112601`, 공식 1.1.1 `2026112801`입니다. 같은 버전 번호만으로 임의 설치본을 허용하지 않습니다.
 
 1.0.1과 철회된 1.1.0은 설치 기준 이력으로만 남기며 현재 다운로드 링크로 제공하지 않습니다.
 
